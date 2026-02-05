@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX Fitness - Build Strength. Build Discipline.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --white: #FFFFFF;
+            --red: #D32F2F;
+            --dark-gray: #212121;
+            --charcoal: #424242;
+            --gold: #C9A961;
+            --border-width: 3px;
+            --section-spacing: 100px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--white);
+            color: var(--dark-gray);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: var(--border-width) solid var(--red);
+            padding: 1.2rem 5%;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 0.8rem 5%;
+            box-shadow: 0 4px 20px rgba(211, 47, 47, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            letter-spacing: 3px;
+            color: var(--red);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--dark-gray);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--red);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--red);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--red);
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(135deg, rgba(255,255,255,1) 0%, rgba(245,245,245,1) 100%);
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(211, 47, 47, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(201, 169, 97, 0.02) 0%, transparent 50%);
+            animation: breathe 8s ease-in-out infinite;
+        }
+
+        @keyframes breathe {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+            max-width: 900px;
+            padding: 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            letter-spacing: 8px;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--dark-gray);
+            text-transform: uppercase;
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: var(--charcoal);
+            margin-bottom: 3rem;
+            font-weight: 400;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease-out 0.4s backwards;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: var(--white);
+            color: var(--red);
+            border: var(--border-width) solid var(--red);
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            font-weight: 700;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            animation: fadeInUp 1s ease-out 0.6s backwards;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--red);
+            transition: left 0.4s ease;
+            z-index: -1;
+        }
+
+        .cta-button:hover {
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(211, 47, 47, 0.3);
+        }
+
+        .cta-button:hover::before {
+            left: 0;
+        }
+
+        /* Section Styling */
+        section {
+            padding: var(--section-spacing) 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .section-header.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            letter-spacing: 5px;
+            color: var(--dark-gray);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--red);
+        }
+
+        .section-subtitle {
+            color: var(--charcoal);
+            font-size: 1.1rem;
+            margin-top: 1.5rem;
+        }
+
+        /* Programs Section */
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .program-card {
+            background: var(--white);
+            border: var(--border-width) solid var(--red);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            position: relative;
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(30px);
+            border-radius: 4px;
+        }
+
+        .program-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .program-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(211, 47, 47, 0.03) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            border-radius: 2px;
+        }
+
+        .program-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(211, 47, 47, 0.2);
+        }
+
+        .program-card:hover::before {
+            opacity: 1;
+        }
+
+        .program-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--red);
+        }
+
+        .program-card h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            color: var(--dark-gray);
+        }
+
+        .program-card p {
+            color: var(--charcoal);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        /* Timetable Section */
+        .timetable-container {
+            background: var(--white);
+            border: var(--border-width) solid var(--red);
+            padding: 2rem;
+            overflow-x: auto;
+            margin-top: 3rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+            border-radius: 4px;
+        }
+
+        .timetable-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        th, td {
+            padding: 1.2rem;
+            text-align: left;
+            border-bottom: 2px solid var(--red);
+        }
+
+        th {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            color: var(--red);
+            text-transform: uppercase;
+            background: rgba(211, 47, 47, 0.05);
+        }
+
+        td {
+            color: var(--charcoal);
+            font-weight: 500;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr {
+            transition: background 0.3s ease;
+        }
+
+        tbody tr:hover {
+            background: rgba(211, 47, 47, 0.03);
+        }
+
+        /* Workout Routines */
+        .routine-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-button {
+            padding: 1rem 2rem;
+            background: var(--white);
+            border: var(--border-width) solid var(--red);
+            color: var(--red);
+            font-family: 'Oswald', sans-serif;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            border-radius: 4px;
+        }
+
+        .tab-button.active,
+        .tab-button:hover {
+            background: var(--red);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .routine-content {
+            display: none;
+            border: var(--border-width) solid var(--red);
+            padding: 2.5rem;
+            background: var(--white);
+            animation: fadeIn 0.5s ease;
+            border-radius: 4px;
+        }
+
+        .routine-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .routine-content h4 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.3rem;
+            color: var(--dark-gray);
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .routine-list {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .routine-item {
+            padding: 1.2rem;
+            background: rgba(245, 245, 245, 0.5);
+            border-left: 4px solid var(--red);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .routine-item:hover {
+            background: rgba(211, 47, 47, 0.05);
+            padding-left: 1.5rem;
+        }
+
+        .exercise-name {
+            font-weight: 600;
+            color: var(--dark-gray);
+        }
+
+        .exercise-details {
+            color: var(--charcoal);
+            font-size: 0.9rem;
+        }
+
+        /* Exercise Section */
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .exercise-card {
+            background: var(--white);
+            border: var(--border-width) solid var(--red);
+            padding: 2rem;
+            position: relative;
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(30px);
+            border-radius: 4px;
+        }
+
+        .exercise-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .exercise-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(211, 47, 47, 0.25);
+        }
+
+        .exercise-card h4 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            color: var(--dark-gray);
+        }
+
+        .muscle-group {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: rgba(211, 47, 47, 0.1);
+            color: var(--red);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            border-radius: 3px;
+        }
+
+        .exercise-stats {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+            color: var(--charcoal);
+            font-size: 0.9rem;
+        }
+
+        .exercise-stats span {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        /* Trainers Section */
+        .trainers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .trainer-card {
+            background: var(--white);
+            border: var(--border-width) solid var(--red);
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.5s ease;
+            border-radius: 4px;
+        }
+
+        .trainer-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .trainer-image {
+            width: 100%;
+            height: 350px;
+            background: linear-gradient(135deg, #e0e0e0 0%, #bdbdbd 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--red);
+            border-bottom: var(--border-width) solid var(--red);
+        }
+
+        .trainer-info {
+            padding: 2rem;
+        }
+
+        .trainer-card h4 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            color: var(--dark-gray);
+        }
+
+        .trainer-specialty {
+            color: var(--red);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .trainer-card p {
+            color: var(--charcoal);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .trainer-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(211, 47, 47, 0.2);
+        }
+
+        /* Pricing Section */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .pricing-card {
+            background: var(--white);
+            border: var(--border-width) solid var(--red);
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(30px);
+            border-radius: 4px;
+        }
+
+        .pricing-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--gold);
+            box-shadow: 0 0 40px rgba(201, 169, 97, 0.3);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gold);
+            color: var(--white);
+            padding: 0.5rem 1.5rem;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .pricing-card h4 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            color: var(--dark-gray);
+            text-transform: uppercase;
+        }
+
+        .price {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3.5rem;
+            color: var(--red);
+            margin: 1rem 0;
+            letter-spacing: 2px;
+        }
+
+        .price-period {
+            font-size: 1rem;
+            color: var(--charcoal);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .features-list {
+            list-style: none;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .features-list li {
+            padding: 0.8rem 0;
+            color: var(--charcoal);
+            border-bottom: 1px solid rgba(211, 47, 47, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .features-list li::before {
+            content: '✓';
+            color: var(--red);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(211, 47, 47, 0.2);
+        }
+
+        /* Final CTA Section */
+        .final-cta {
+            background: linear-gradient(135deg, rgba(255,255,255,1) 0%, rgba(240,240,240,1) 100%);
+            padding: 120px 5%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .final-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 30% 50%, rgba(211, 47, 47, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 70% 50%, rgba(33, 33, 33, 0.03) 0%, transparent 50%);
+        }
+
+        .final-cta-content {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .final-cta h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            letter-spacing: 6px;
+            color: var(--dark-gray);
+            margin-bottom: 2rem;
+            line-height: 1.1;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-gray);
+            color: var(--white);
+            padding: 3rem 5%;
+            text-align: center;
+            border-top: var(--border-width) solid var(--red);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+
+        .social-links a {
+            color: var(--white);
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--red);
+        }
+
+        footer p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            :root {
+                --section-spacing: 60px;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                right: -100%;
+                width: 70%;
+                height: calc(100vh - 80px);
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(10px);
+                flex-direction: column;
+                padding: 3rem 2rem;
+                border-left: var(--border-width) solid var(--red);
+                transition: right 0.4s ease;
+                gap: 1rem;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .menu-toggle.active span:nth-child(1) {
+                transform: rotate(45deg) translate(8px, 8px);
+            }
+
+            .menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .menu-toggle.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -7px);
+            }
+
+            .programs-grid,
+            .exercise-grid,
+            .trainers-grid,
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+                letter-spacing: 4px;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+                letter-spacing: 3px;
+            }
+
+            .timetable-container {
+                padding: 1rem;
+            }
+
+            .routine-tabs {
+                flex-direction: column;
+            }
+
+            .tab-button {
+                width: 100%;
+            }
+
+            .routine-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+        }
+
+        /* Scroll Animation Observer */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">APEX FITNESS</div>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#programs">Programs</a></li>
+                <li><a href="#schedule">Schedule</a></li>
+                <li><a href="#routines">Routines</a></li>
+                <li><a href="#exercises">Exercises</a></li>
+                <li><a href="#trainers">Trainers</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Build Strength.<br>Build Discipline.</h1>
+            <p class="hero-subtitle">Transform your body and mind with elite training programs designed for champions. Your journey to peak performance starts now.</p>
+            <a href="#pricing" class="cta-button">Start Your Journey</a>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programs">
+        <div class="section-header fade-in">
+            <h2 class="section-title">Our Programs</h2>
+            <p class="section-subtitle">Elite training pathways tailored to your goals</p>
+        </div>
+        <div class="programs-grid">
+            <div class="program-card fade-in">
+                <div class="program-icon">💪</div>
+                <h3>Strength Training</h3>
+                <p>Build raw power and functional strength with compound movements and progressive overload protocols.</p>
+            </div>
+            <div class="program-card fade-in">
+                <div class="program-icon">🏋️</div>
+                <h3>Muscle Gain</h3>
+                <p>Hypertrophy-focused training with optimized volume and intensity for maximum muscle growth.</p>
+            </div>
+            <div class="program-card fade-in">
+                <div class="program-icon">🔥</div>
+                <h3>Fat Loss</h3>
+                <p>Strategic conditioning and metabolic workouts to shred body fat while preserving muscle mass.</p>
+            </div>
+            <div class="program-card fade-in">
+                <div class="program-icon">🏃</div>
+                <h3>Cardio Endurance</h3>
+                <p>Build cardiovascular capacity and stamina with progressive aerobic and anaerobic training.</p>
+            </div>
+            <div class="program-card fade-in">
+                <div class="program-icon">⚡</div>
+                <h3>HIIT Training</h3>
+                <p>High-intensity interval protocols for explosive power, speed, and metabolic conditioning.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timetable Section -->
+    <section id="schedule">
+        <div class="section-header fade-in">
+            <h2 class="section-title">Weekly Schedule</h2>
+            <p class="section-subtitle">Plan your training week with our structured class timetable</p>
+        </div>
+        <div class="timetable-container fade-in">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Monday</th>
+                        <th>Tuesday</th>
+                        <th>Wednesday</th>
+                        <th>Thursday</th>
+                        <th>Friday</th>
+                        <th>Saturday</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>6:00 AM</strong></td>
+                        <td>Strength Training</td>
+                        <td>HIIT</td>
+                        <td>Strength Training</td>
+                        <td>Cardio Blast</td>
+                        <td>Strength Training</td>
+                        <td>Muscle Gain</td>
+                    </tr>
+                    <tr>
+                        <td><strong>9:00 AM</strong></td>
+                        <td>Muscle Gain</td>
+                        <td>Fat Loss</td>
+                        <td>HIIT</td>
+                        <td>Muscle Gain</td>
+                        <td>Fat Loss</td>
+                        <td>HIIT</td>
+                    </tr>
+                    <tr>
+                        <td><strong>12:00 PM</strong></td>
+                        <td>Cardio</td>
+                        <td>Strength</td>
+                        <td>Muscle Gain</td>
+                        <td>HIIT</td>
+                        <td>Cardio</td>
+                        <td>Open Gym</td>
+                    </tr>
+                    <tr>
+                        <td><strong>5:00 PM</strong></td>
+                        <td>HIIT</td>
+                        <td>Muscle Gain</td>
+                        <td>Fat Loss</td>
+                        <td>Strength</td>
+                        <td>HIIT</td>
+                        <td>Cardio</td>
+                    </tr>
+                    <tr>
+                        <td><strong>7:00 PM</strong></td>
+                        <td>Fat Loss</td>
+                        <td>Cardio</td>
+                        <td>Strength Training</td>
+                        <td>Fat Loss</td>
+                        <td>Muscle Gain</td>
+                        <td>Open Gym</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Workout Routines Section -->
+    <section id="routines">
+        <div class="section-header fade-in">
+            <h2 class="section-title">Workout Routines</h2>
+            <p class="section-subtitle">Choose your training level and get started</p>
+        </div>
+        <div class="routine-tabs">
+            <button class="tab-button active" onclick="showRoutine('beginner')">Beginner</button>
+            <button class="tab-button" onclick="showRoutine('intermediate')">Intermediate</button>
+            <button class="tab-button" onclick="showRoutine('advanced')">Advanced</button>
+        </div>
+        <div id="beginner" class="routine-content active">
+            <h4>Beginner Full Body Routine</h4>
+            <div class="routine-list">
+                <div class="routine-item">
+                    <span class="exercise-name">Bodyweight Squats</span>
+                    <span class="exercise-details">3 sets × 12 reps</span>
+                </div>
+                <div class="routine-item">
+                    <span class="exercise-name">Push-ups</span>
+                    <span class="exercise-details">3 sets × 10 reps</span>
+                </div>
+                <div class="routine-item">
+                    <span class="exercise-name">Dumbbell Rows</span>
+                    <span class="exercise-details">3 sets × 12 reps</span>
+                </div>
+                <div class="routine-item">
+                    <span class="exercise-name">Walking Lunges</span>
+                    <span class="exercise-details">3 sets × 10 reps each leg</span>
+                </div>
+                <div class="routine-item">
+                    <span class="exercise-name">Plank Hold</span>
+                    <span class="exercise-details">3 sets × 30 seconds</span>
+                </div>
+            </div>
+        </div>
+        <div id="intermediate" class="routine-content">
+            <h4>Intermediate Push/Pull Routine</h4>
+            <div class="routine-list">
+                <div class="routine-item">
+                    <span class="exercise-name">Barbell Bench Press</span>
+                    <span class="exercise-details">4 sets × 8 reps</span>
+                </div>
+                <div class="routine-item">
+                    <span class="exercise-name">Barbell Rows</span>
+                    <span class="exercise-details">4 sets × 8 reps</span>
+                </div>
+                <div class="routine-item">
+                    <span class="exercise-name">Overhead Press</span>
+                    <span class="exercise-details">3 sets × 10 reps</span>
+                </div>
+                <div class="routine-item">
+                    <span class="exercise-name">Pull-ups</span>
+                    <span class="exercise-details">4 sets × 6-8 reps</span>
+                </div>
+                <div class="routine-item">
+                    <span class="exercise-name">Barbell Squats</span>
+                    <span class="exercise-details">4 sets × 8 reps</span>
+                </div>
+            </div>
+        </div>
+        <div id="advanced" class="routine-content">
+            <h4>Advanced Athletic Performance Routine</h4>
+            <div class="routine-list">
+                <div class="routine-item">
+                    <span class="exercise-name">Deadlifts</span>
+                    <span class="exercise-details">5 sets × 5 reps</span>
+                </div>
+                <div class="routine-item">
+                    <span class="exercise-name">Power Cleans</span>
+                    <span class="exercise-details">4 sets × 3 reps</span>
+                </div>
+                <div class="routine-item">
+                    <span class="exercise-name">Front Squats</span>
+                    <span class="exercise-details">4 sets × 6 reps</span>
+                </div>
+                <div class="routine-item">
+                    <span class="exercise-name">Weighted Pull-ups</span>
+                    <span class="exercise-details">4 sets × 5 reps</span>
+                </div>
+                <div class="routine-item">
+                    <span class="exercise-name">Box Jumps</span>
+                    <span class="exercise-details">4 sets × 8 reps</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exercises Section -->
+    <section id="exercises">
+        <div class="section-header fade-in">
+            <h2 class="section-title">Exercise Library</h2>
+            <p class="section-subtitle">Master fundamental movements for optimal results</p>
+        </div>
+        <div class="exercise-grid">
+            <div class="exercise-card fade-in">
+                <h4>Barbell Squat</h4>
+                <span class="muscle-group">Legs & Glutes</span>
+                <p>The king of leg exercises for building lower body strength and mass.</p>
+                <div class="exercise-stats">
+                    <span>📊 4 sets</span>
+                    <span>🔢 8-10 reps</span>
+                </div>
+            </div>
+            <div class="exercise-card fade-in">
+                <h4>Bench Press</h4>
+                <span class="muscle-group">Chest & Triceps</span>
+                <p>Essential compound movement for upper body pushing strength.</p>
+                <div class="exercise-stats">
+                    <span>📊 4 sets</span>
+                    <span>🔢 6-8 reps</span>
+                </div>
+            </div>
+            <div class="exercise-card fade-in">
+                <h4>Deadlift</h4>
+                <span class="muscle-group">Full Body</span>
+                <p>Ultimate strength builder engaging the entire posterior chain.</p>
+                <div class="exercise-stats">
+                    <span>📊 5 sets</span>
+                    <span>🔢 5 reps</span>
+                </div>
+            </div>
+            <div class="exercise-card fade-in">
+                <h4>Pull-ups</h4>
+                <span class="muscle-group">Back & Biceps</span>
+                <p>Bodyweight mastery for building a strong, wide back.</p>
+                <div class="exercise-stats">
+                    <span>📊 4 sets</span>
+                    <span>🔢 Max reps</span>
+                </div>
+            </div>
+            <div class="exercise-card fade-in">
+                <h4>Overhead Press</h4>
+                <span class="muscle-group">Shoulders</span>
+                <p>Build powerful shoulders and improve core stability.</p>
+                <div class="exercise-stats">
+                    <span>📊 3 sets</span>
+                    <span>🔢 8-10 reps</span>
+                </div>
+            </div>
+            <div class="exercise-card fade-in">
+                <h4>Romanian Deadlift</h4>
+                <span class="muscle-group">Hamstrings</span>
+                <p>Target hamstrings and glutes with proper hip hinge mechanics.</p>
+                <div class="exercise-stats">
+                    <span>📊 3 sets</span>
+                    <span>🔢 10 reps</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trainers Section -->
+    <section id="trainers">
+        <div class="section-header fade-in">
+            <h2 class="section-title">Meet The Team</h2>
+            <p class="section-subtitle">World-class coaches committed to your success</p>
+        </div>
+        <div class="trainers-grid">
+            <div class="trainer-card fade-in">
+                <div class="trainer-image">👨‍💼</div>
+                <div class="trainer-info">
+                    <h4>Marcus Steel</h4>
+                    <p class="trainer-specialty">Strength & Conditioning Coach</p>
+                    <p>Former Olympic weightlifter with 15 years of experience in athletic performance training. Specializes in compound movements and progressive overload.</p>
+                </div>
+            </div>
+            <div class="trainer-card fade-in">
+                <div class="trainer-image">👩‍💼</div>
+                <div class="trainer-info">
+                    <h4>Sarah Rodriguez</h4>
+                    <p class="trainer-specialty">Nutrition & Fat Loss Expert</p>
+                    <p>Certified nutritionist and personal trainer focused on sustainable fat loss and body recomposition. Passionate about evidence-based training.</p>
+                </div>
+            </div>
+            <div class="trainer-card fade-in">
+                <div class="trainer-image">👨‍💼</div>
+                <div class="trainer-info">
+                    <h4>James Carter</h4>
+                    <p class="trainer-specialty">HIIT & Athletic Performance</p>
+                    <p>Former pro athlete turned performance coach. Specializes in explosive power development and high-intensity interval training protocols.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing">
+        <div class="section-header fade-in">
+            <h2 class="section-title">Membership Plans</h2>
+            <p class="section-subtitle">Invest in yourself. Choose your path to greatness.</p>
+        </div>
+        <div class="pricing-grid">
+            <div class="pricing-card fade-in">
+                <h4>Starter</h4>
+                <div class="price">$49<span class="price-period">/month</span></div>
+                <ul class="features-list">
+                    <li>Access to all equipment</li>
+                    <li>Standard gym hours</li>
+                    <li>Locker room access</li>
+                    <li>Group classes (2/week)</li>
+                    <li>Basic fitness assessment</li>
+                </ul>
+                <a href="#" class="cta-button">Get Started</a>
+            </div>
+            <div class="pricing-card featured fade-in">
+                <div class="pricing-badge">Most Popular</div>
+                <h4>Elite</h4>
+                <div class="price">$99<span class="price-period">/month</span></div>
+                <ul class="features-list">
+                    <li>24/7 gym access</li>
+                    <li>Unlimited group classes</li>
+                    <li>Personal training (2/month)</li>
+                    <li>Nutrition consultation</li>
+                    <li>Priority equipment access</li>
+                    <li>Free guest passes (2/month)</li>
+                </ul>
+                <a href="#" class="cta-button">Join Now</a>
+            </div>
+            <div class="pricing-card fade-in">
+                <h4>Champion</h4>
+                <div class="price">$149<span class="price-period">/month</span></div>
+                <ul class="features-list">
+                    <li>Everything in Elite</li>
+                    <li>Personal training (unlimited)</li>
+                    <li>Custom meal planning</li>
+                    <li>Recovery suite access</li>
+                    <li>Private locker</li>
+                    <li>Supplement discounts</li>
+                    <li>VIP event access</li>
+                </ul>
+                <a href="#" class="cta-button">Go Premium</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="final-cta-content">
+            <h2>Your Transformation Starts Today</h2>
+            <a href="#pricing" class="cta-button">Join APEX Fitness</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="logo" style="margin-bottom: 1rem;">APEX FITNESS</div>
+            <div class="social-links">
+                <a href="#">📘</a>
+                <a href="#">📸</a>
+                <a href="#">🐦</a>
+                <a href="#">📺</a>
+            </div>
+            <p>&copy; 2026 APEX Fitness. All rights reserved. Build Strength. Build Discipline.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Animation Observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 100);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in, .program-card, .exercise-card, .trainer-card, .pricing-card, .timetable-container, .section-header').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Workout Routine Tabs
+        function showRoutine(level) {
+            document.querySelectorAll('.routine-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            document.getElementById(level).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
